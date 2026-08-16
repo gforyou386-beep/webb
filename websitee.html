@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rayan.clothes | بڕاند و پۆشاکی ئافرەتان 👗✨</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f0f12;
+            color: #ffffff;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        .hero-section {
+            background: linear-gradient(180deg, #18151f 0%, #0f0f12 100%);
+            text-align: center;
+            padding: 40px 20px 30px;
+            border-bottom: 2px solid #e2b680;
+            box-shadow: 0 10px 30px rgba(226, 182, 128, 0.15);
+            position: relative;
+        }
+
+        .logo-box {
+            width: 140px;
+            height: 140px;
+            background: #18151f;
+            border: 3px solid #e2b680;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 18px;
+            overflow: hidden;
+            box-shadow: 0 0 25px rgba(226, 182, 128, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-box:hover { transform: scale(1.05); }
+
+        .logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .store-title {
+            font-size: 34px;
+            font-weight: 800;
+            color: #e2b680;
+            letter-spacing: 1px;
+            text-transform: lowercase;
+        }
+
+        .store-tagline {
+            color: #d1c7bd;
+            font-size: 15px;
+            margin-top: 8px;
+            font-weight: 400;
+        }
+
+        .social-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .social-btn:hover { transform: translateY(-3px); }
+        .instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .tiktok { background: #000000; border: 1px solid #e2b680; }
+        .phone { background: #25d366; }
+
+        .admin-login-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(226, 182, 128, 0.2);
+            color: #e2b680;
+            border: 1px solid #e2b680;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .admin-panel {
+            display: none;
+            background: #181720;
+            border: 1px solid #e2b680;
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: right;
+        }
+
+        .admin-panel input, .admin-panel select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            background: #0f0f12;
+            border: 1px solid #2a2836;
+            color: #fff;
+            border-radius: 6px;
+        }
+
+        .admin-panel button {
+            background: #e2b680;
+            color: #0f0f12;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0 15px;
+            flex-wrap: wrap;
+            padding: 0 10px;
+        }
+
+        .filter-btn {
+            background: #1a1921;
+            color: #d1c7bd;
+            border: 1px solid #2d2a38;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #e2b680;
+            color: #0f0f12;
+            border-color: #e2b680;
+            box-shadow: 0 0 15px rgba(226, 182, 128, 0.4);
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .product-card {
+            background: #181720;
+            border: 1px solid #2a2836;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #e2b680;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            background-color: #121117;
+        }
+
+        .product-info {
+            padding: 16px;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .product-badge {
+            display: inline-block;
+            background: rgba(226, 182, 128, 0.15);
+            color: #e2b680;
+            border: 1px solid #e2b680;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .product-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .order-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: #e2b680;
+            color: #0f0f12;
+            padding: 10px 0;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+
+        .order-btn:hover {
+            background: #ffffff;
+            color: #0f0f12;
+        }
+
+        .footer-info {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            border-top: 1px solid #1a1921;
+            color: #938c9e;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer-info span { color: #e2b680; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="hero-section">
+        <button class="admin-login-btn" onclick="loginAdmin()"><i class="fas fa-lock"></i> بەڕێوەبەر</button>
+        
+        <div class="logo-box">
+            <img src="logo.png" alt="rayan.clothes Logo">
+        </div>
+        <h1 class="store-title">rayan.clothes</h1>
+        <p class="store-tagline">جوانترین و شیکترین پۆشاکەکانی ئافرەتان 👗✨</p>
+
+        <div class="social-container">
+            <a href="https://www.instagram.com/ray4n.hersh?igsh=MXV6ZzkycGxwZW1oaQ%3D%3D&utm_source=qr" target="_blank" class="social-btn instagram"><i class="fab fa-instagram"></i> ئینستاگرام</a>
+            <a href="https://www.tiktok.com/@ray4n.020?_r=1&_t=ZS-98wAjuDth4C" target="_blank" class="social-btn tiktok"><i class="fab fa-tiktok"></i> تیکتۆک</a>
+            <a href="https://wa.me/9647503432239" target="_blank" class="social-btn phone"><i class="fab fa-whatsapp"></i> <bdi>0750 343 22 39</bdi></a>
+        </div>
+    </div>
+
+    <!-- فۆڕمی ئاسانکراوی گەلەری مۆبایل -->
+     <div id="adminPanel" class="admin-panel">
+        <h3 style="color: #e2b680; margin-bottom: 10px;">➕ زیادکردنی بەرهەم بە مۆبایل</h3>
+        <label>ناوی بەرهەم:</label>
+        <input type="text" id="pName" placeholder="نموونە: فوستانی سور">
+        
+        <label>بەش (Category):</label>
+        <select id="pCategory">
+            <option value="formal">Formal Clothing</option>
+            <option value="dress">Dress</option>
+            <option value="party">Party Dress</option>
+        </select>
+
+        <label>وێنەکە لە گەلەری مۆبایلەکەت هەڵبژێرە: 📸</label>
+        <input type="file" id="pImgFile" accept="image/*">
+
+        <button onclick="addNewProduct()">تۆمارکردنی بەرهەم 🚀</button>
+    </div>
+
+    <div class="filter-container">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">هەموو کاڵاکان ✨</button>
+        <button class="filter-btn" onclick="filterProducts('dress', this)">Dress 👗</button>
+        <button class="filter-btn" onclick="filterProducts('formal', this)">Formal Clothing 💼</button>
+        <button class="filter-btn" onclick="filterProducts('party', this)">Party Dress 🪩</button>
+    </div>
+
+    <div class="main-container">
+        <div class="products-grid" id="productsGrid">
+            
+            <!-- Formal Clothing -->
+            <div class="product-card" data-category="formal">
+                <img src="1.jpg" alt="Formal Clothing" class="product-img">
+                <div class="product-info">
+                    <div>
+                        <span class="product-badge">Formal Clothing</span>
+                        <h3 class="product-name">قاتی ڕەشی فۆڕمەڵ و شیک</h3>
+                    </div>
+                    <a href="https://wa.me/9647503432239?text=سڵاو،%20داوای%20ئەم%20قایە%20دەکەم%20(فۆڕمەڵ%201)" target="_blank" class="order-btn">داواکردن بە واتسئەپ 💬</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="formal">
+                <img src="2.jpg" alt="Formal Clothing" class="product-img">
+                <div class="product-info">
+                    <div>
+                        <span class="product-badge">Formal Clothing</span>
+                        <h3 class="product-name">کت و پانتۆڵی فۆڕمەڵ ڕەش</h3>
+                    </div>
+                    <a href="https://wa.me/9647503432239?text=سڵاو،%20داوای%20ئەم%20قایە%20دەکەم%20(فۆڕمەڵ%202)" target="_blank" class="order-btn">داواکردن بە واتسئەپ 💬</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="formal">
+                <img src="3.jpg" alt="Formal Clothing" class="product-img">
+                <div class="product-info">
+                    <div>
+                        <span class="product-badge">Formal Clothing</span>
+                        <h3 class="product-name">قاتی فۆڕمەڵی ڕەنگی بێج</h3>
+                    </div>
+                    <a href="https://wa.me/9647503432239?text=سڵاو،%20داوای%20ئەم%20قایە%20دەکەم%20(فۆڕمەڵ%203)" target="_blank" class="order-btn">داواکردن بە واتسئەپ 💬</a>
+                </div>
+            </div>
+
+            <!-- Dress -->
+            <div class="product-card" data-category="dress">
+                <img src="4.jpg" alt="Dress" class="product-img">
+                <div class="product-info">
+                    <div>
+                        <span class="product-badge">Dress</span>
+                        <h3 class="product-name">فوستان نازک</h3>
+                    </div>
+                    <a href="https://wa.me/9647503432239?text=سڵاو،%20داوای%20ئەم%20فوستانە%20دەکەم%20(Dress%201)" target="_blank" class="order-btn">داواکردن بە واتسئەپ 💬</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <img src="5.jpg" alt="Dress" class="product-img">
+                <div class="product-info">
+                    <div>
+                        <span class="product-badge">Dress</span>
+                        <h3 class="product-name">فوستانی سپی دانتێل</h3>
+                    </div>
+                    <a href="https://wa.me/9647503432239?text=سڵاو،%20داوای%20ئەم%20فوستانە%20دەکەم%20(Dress%202)" target="_blank" class="order-btn">داواکردن بە واتسئەپ 💬</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="dress">
+                <img src="6.jpg" alt="Dress" class="product-img">
+                <div class="product-info">
+                    <div>
+                        <span class="product-badge">Dress</span>
+                        <h3 class="product-name">فوستانی نەقشدار</h3>
+                    </div>
+                    <a href="https://wa.me/9647503432239?text=سڵاو،%20داوای%20ئەم%20فوستانە%20دەکەم%20(Dress%203)" target="_blank" class="order-btn">داواکردن بە واتسئەپ 💬</a>
+                </div>
+            </div>
+
+            <!-- Party Dress -->
+            <div class="product-card" data-category="party">
+                <img src="7.jpg" alt="Party Dress" class="product-img">
+                <div class="product-info">
+                    <div>
+                        <span class="product-badge">Party Dress</span>
+                        <h3 class="product-name">فوستانی شۆرتی ئاهەنگ (مارۆنی)</h3>
+                    </div>
+                    <a href="https://wa.me/9647503432239?text=سڵاو،%20داوای%20ئەم%20فوستانەی%20ئاهەنگە%20دەکەم%20(Party%201)" target="_blank" class="order-btn">داواکردن بە واتسئەپ 💬</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="party">
+                <img src="8.jpg" alt="Party Dress" class="product-img">
+                <div class="product-info">
+                    <div>
+                        <span class="product-badge">Party Dress</span>
+                        <h3 class="product-name">فوستانی ئاهەنگ (پەمەیی شاز)</h3>
+                    </div>
+                    <a href="https://wa.me/9647503432239?text=سڵاو،%20داوای%20ئەم%20فوستانەی%20ئاهەنگە%20دەکەم%20(Party%202)" target="_blank" class="order-btn">داواکردن بە واتسئەپ 💬</a>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="party">
+                <img src="9.jpg" alt="Party Dress" class="product-img">
+                <div class="product-info">
+                    <div>
+                        <span class="product-badge">Party Dress</span>
+                        <h3 class="product-name">فوستانی شاهانەی ئاهەنگ (سپی)</h3>
+                    </div>
+                    <a href="https://wa.me/9647503432239?text=سڵاو،%20داوای%20ئەم%20فوستانەی%20ئاهەنگە%20دەکەم%20(Party%203)" target="_blank" class="order-btn">داواکردن بە واتسئەپ 💬</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer-info">
+        <p>📱 پەیوەندی و واتسئەپ: <span><bdi>0750 343 22 39</bdi></span></p>
+        <p>🚚 گەیاندنمان هەیە بۆ سەرجەم شار و شارۆچکەکان</p>
+        <p style="margin-top: 10px; font-size: 11px; color: #6d6678;">rayan.clothes © 2026 - هەموو مافەکانی پارێزراوە</p>
+    </div>
+
+    <script>
+        function filterProducts(category, element) {
+            const cards = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function loginAdmin() {
+            const user = prompt("ناوی بەکارهێنەر (Username) بنووسە:");
+            const pass = prompt("پاسوۆرد (Password) بنووسە:");
+
+            if (user === "rayan.html" && pass === "rayan1212-") {
+                alert("بەخێربێیت بەڕێوەبەر!");
+                document.getElementById('adminPanel').style.display = 'block';
+            } else {
+                alert("یوزەرنایم یان پاسوۆرد هەڵەیە!");
+            }
+        }
+
+        function addNewProduct() {
+            const name = document.getElementById('pName').value;
+            const category = document.getElementById('pCategory').value;
+            const fileInput = document.getElementById('pImgFile');
+
+            if(!name || fileInput.files.length === 0) {
+                alert("تکایە ناوی بەرهەم و وێنەکەی ڕاستەوخۆ دیاری بکە!");
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                const imgData = e.target.result;
+                const badgeText = category === 'formal' ? 'Formal Clothing' : (category === 'dress' ? 'Dress' : 'Party Dress');
+
+                createProductCard(name, category, imgData, badgeText);
+                saveLocalProducts({ name, category, img: imgData, badgeText });
+
+                document.getElementById('pName').value = '';
+                fileInput.value = '';
+                alert("بەرهەمەکە بە سەرکەوتوویی لە مۆبایلەکەتەوە زیادکرا! 🎉");
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        function createProductCard(name, category, imgSrc, badgeText) {
+            const newCard = document.createElement('div');
+            newCard.className = 'product-card';
+            newCard.setAttribute('data-category', category);
+            newCard.innerHTML = `
+                <img src="${imgSrc}" alt="${name}" class="product-img">
+                <div class="product-info">
+                    <div>
+                        <span class="product-badge">${badgeText}</span>
+                        <h3 class="product-name">${name}</h3>
+                    </div>
+                    <a href="https://wa.me/9647503432239?text=سڵاو،%20داوای%20ئەم%20کاڵایە%20دەکەم:%20${encodeURIComponent(name)}" target="_blank" class="order-btn">داواکردن بە واتسئەپ 💬</a>
+                </div>
+            `;
+            document.getElementById('productsGrid').appendChild(newCard);
+        }
+
+        function saveLocalProducts(product) {
+            let products = JSON.parse(localStorage.getItem('customProducts')) || [];
+            products.push(product);
+            localStorage.setItem('customProducts', JSON.stringify(products));
+        }
+
+        window.onload = function() {
+            let products = JSON.parse(localStorage.getItem('customProducts')) || [];
+            products.forEach(p => {
+                createProductCard(p.name, p.category, p.img, p.badgeText);
+            });
+        };
+    </script>
+
+</body>
+</html>
